@@ -1,0 +1,35 @@
+#include <iostream>
+#include <fstream>
+#include <algorithm>
+
+using namespace std;
+
+ string toLower(string s) {
+    transform(s.begin(), s.end(), s.begin(), ::tolower);
+    return s;
+}
+
+int main(){
+    string path;
+    cout<<"enter path of file:";
+    cin>>path;
+
+    ifstream Myfile(path);
+     string text;
+     int word=0;
+
+    cout<<"search your word:";
+    string d;
+    cin>>d;
+     d = toLower(d);
+    
+    while(Myfile >> text){
+        if(toLower(text)==d){
+        word++;
+       }
+    }
+     cout<<word;
+
+    return 0;
+
+}
