@@ -1,0 +1,70 @@
+#include <iostream>
+#include <fstream>
+#include <algorithm>
+#include <sstream>
+using namespace std;
+
+
+string toLower(string s) {
+    transform(s.begin(), s.end(), s.begin(), ::tolower);
+    return s;
+}
+
+class filesearch{
+private:
+string path;
+string d;
+
+public:
+  filesearch(){
+    cout << "enter path of file:";
+    cin >> path;
+
+    ifstream Myfile(path);
+
+    if (!Myfile.is_open()) {
+        cout << "File not opened!" << endl;
+        return ;
+    }
+
+    cout << "search your word:";
+    cin >> d;
+    d = toLower(d);
+
+    string text;
+    int word = 0;
+    int linenumber= 0;
+
+    while(getline(Myfile, text)) {
+        linenumber++;
+        
+         string lowerText = toLower(text);
+         
+         stringstream ss(lowerText);
+         string wordfound;
+         int lineCount = 0;
+
+        while (ss >> wordfound) {
+            if (wordfound == d) {
+                lineCount++;
+                word++;
+            }
+        }
+
+        if (lineCount > 0) {
+            cout << "found in line:" << linenumber 
+                 << " repeated: " << lineCount << " times" << endl;
+        }
+    
+        }
+    
+        cout<<"number of times word occuring:"<<word;
+        Myfile.close();
+    }
+};
+
+int main(){
+    filesearch file;
+
+    return 0; 
+}
